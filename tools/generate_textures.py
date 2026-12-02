@@ -3,8 +3,8 @@
 """
 マルチプレイ建築支援アドオン テクスチャ生成スクリプト
 
-アイテムのドット絵（16x16 / RGBA）と、BP・RP の pack_icon.png（256x256）を
-コードから生成する。公式素材は一切使用していない。
+アイテムのドット絵（16x16 / RGBA）をコードから生成し、BP・RP の pack_icon.png（256x256）を
+tools/art/pack_icon.png（Blender で描いた立体の絵）から写す。公式素材は一切使用していない。
 
 使い方:
     pip install pillow
@@ -153,27 +153,22 @@ def render(palette: dict, grid: list[str]) -> Image.Image:
     return img
 
 
-def make_pack_icon(source: Image.Image) -> Image.Image:
-    """アイテムのドット絵を拡大し、濃紺の背景に載せて 256x256 のパックアイコンにする。"""
-    icon = Image.new("RGBA", (256, 256), (22, 32, 58, 255))
-    art = source.resize((208, 208), Image.NEAREST)
-    icon.alpha_composite(art, (24, 24))
-    return icon
+def make_pack_icon() -> Image.Image:
+    """パックアイコンは Blender で描いた立体の絵(tools/art/pack_icon.png、256x256)をそのまま使う。"""
+    return Image.open(os.path.join(ROOT, "tools", "art", "pack_icon.png"))
 
 
 def main() -> int:
     os.makedirs(ITEMS_DIR, exist_ok=True)
 
-    rendered: dict[str, Image.Image] = {}
     for name, (palette, grid) in ITEMS.items():
         validate(name, palette, grid)
         img = render(palette, grid)
         path = os.path.join(ITEMS_DIR, f"{name}.png")
         img.save(path)
-        rendered[name] = img
         print(f"  生成: {os.path.relpath(path, ROOT)} ({img.size[0]}x{img.size[1]} {img.mode})")
 
-    icon = make_pack_icon(rendered["blueprint_wand"])
+    icon = make_pack_icon()
     for pack in ("BuildHelperBP", "BuildHelperRP"):
         path = os.path.join(ROOT, pack, "pack_icon.png")
         icon.save(path)

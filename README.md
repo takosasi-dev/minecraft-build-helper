@@ -1,6 +1,6 @@
-<img src="BuildHelperBP/pack_icon.png" alt="" width="96">
-
 # Minecraft 統合版(BuildHelper)
+
+![BuildHelper。石のブロックが 2 段積んであり、その続きの階段が青い半透明の枠のブロック(設計図のゴースト)で示され、横に先に青い宝石の付いた設計図の杖が立っている](docs/hero.png)
 
 少人数のサバイバルワールドで、**協力建築とテレポート移動を楽にする**ための Minecraft 統合版
 (Bedrock Edition)向けアドオン。コマンドを覚えなくても、アイテムの右クリックとフォーム UI だけで使える。
@@ -295,8 +295,9 @@ node tools/harness/test.mjs         # スクリプトの自動テスト(Minecraf
 - スクリプトに `StructureManager.place` / fill / clone / `runCommand` が含まれないこと
   (ブロックをタダで生成しない、という方針の担保)
 
-テクスチャと pack_icon は `tools/generate_textures.py` が「パレット＋16×16 の文字のグリッド」から
-描いたもので、バニラの素材は使っていない。
+テクスチャは `tools/generate_textures.py` が「パレット＋16×16 の文字のグリッド」から
+描いたもので、バニラの素材は使っていない。pack_icon と README の見出しの絵(`docs/hero.png`)は Blender で描いた立体の絵で、
+pack_icon の元は `tools/art/pack_icon.png`。
 
 ### スクリプトの自動テスト
 

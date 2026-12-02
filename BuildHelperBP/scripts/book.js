@@ -15,6 +15,13 @@ export const AUTHORS = "takosasi";
 /** 新しい版を先頭に足していく。 */
 export const PATCH_NOTES = [
   {
+    version: "1.1.1",
+    date: "2026-12-02",
+    changes: [
+      "パックのアイコンを立体の絵に描き直しました。",
+    ],
+  },
+  {
     version: "1.1.0",
     date: "2026-07-18",
     changes: [
